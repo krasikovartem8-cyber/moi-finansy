@@ -6,17 +6,11 @@
 
 ### ⚡ Запуск всего одной командой:
 
-**Просто запустите скрипт `start-all.ps1` двойным кликом или через PowerShell:**
+ `start-all.ps1` двойным кликом или через PowerShell:**
 
 ```powershell
 .\start-all.ps1
 ```
-
-Это автоматически запустит Backend и Frontend в отдельных окнах!
-
-**👉 Подробнее:** **[docs/setup/КАК_ЗАПУСТИТЬ_ВСЕ.md](docs/setup/КАК_ЗАПУСТИТЬ_ВСЕ.md)**
-
----
 
 ## 📁 Структура проекта
 
@@ -84,7 +78,6 @@
 **👉 НАЧНИТЕ ЗДЕСЬ:** **[docs/setup/START_HERE.md](docs/setup/START_HERE.md)** - пошаговая инструкция по запуску
 
 **Дополнительные инструкции:**
-- **[docs/setup/КАК_ЗАПУСТИТЬ_ВСЕ.md](docs/setup/КАК_ЗАПУСТИТЬ_ВСЕ.md)** - автоматический запуск
 - **[docs/integrations/OPENAI_SETUP.md](docs/integrations/OPENAI_SETUP.md)** - настройка OpenAI API
 - **[docs/integrations/BANK_SETUP_GUIDE.md](docs/integrations/BANK_SETUP_GUIDE.md)** - настройка банковских API
 - **[docs/database/ПРИМЕНИТЬ_3NF.md](docs/database/ПРИМЕНИТЬ_3NF.md)** - применение нормализации БД
@@ -98,77 +91,6 @@
 - Yarn или npm
 
 ## 🛠️ Установка и запуск
-
-### 1. Настройка PostgreSQL
-
-**Создание базы данных:**
-```sql
-CREATE DATABASE myfinances;
-```
-
-**Применение схемы (выберите один способ):**
-
-**Способ 1: Python скрипт (рекомендуется)**
-```powershell
-cd backend/database
-python apply_schema.py
-```
-
-**Способ 2: Через psql**
-```bash
-psql -U postgres -d myfinances -f backend/database/schema.sql
-```
-
-**Способ 3: Через pgAdmin**
-1. Откройте pgAdmin
-2. Создайте базу данных `myfinances`
-3. Откройте Query Tool и выполните SQL из `backend/database/schema.sql`
-
-### 2. Настройка Backend
-
-1. **Создайте виртуальное окружение:**
-```bash
-cd backend
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-```
-
-2. **Установите зависимости:**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Настройте `.env` файл:**
-```env
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=ваш_пароль
-POSTGRES_DB=myfinances
-
-CORS_ORIGINS=http://localhost:3000
-JWT_SECRET_KEY=ваш_секретный_ключ
-FRONTEND_URL=http://localhost:3000
-
-# Опционально (для AI функций)
-OPENAI_API_KEY=ваш_ключ_openai
-OPENAI_MODEL=gpt-4o-mini
-```
-
-4. **Запустите сервер:**
-```bash
-uvicorn server:app --reload --port 8000
-```
-
-### 3. Настройка Frontend
-
-1. **Установите зависимости:**
-```bash
-cd frontend
-npm install --legacy-peer-deps
-```
-
 2. **Настройте `.env` файл:**
 ```env
 REACT_APP_BACKEND_URL=http://localhost:8000
@@ -233,7 +155,3 @@ npm start
 ### Порт занят
 - Измените порт: `uvicorn server:app --port 8001`
 - Обновите `REACT_APP_BACKEND_URL` в `frontend/.env`
-
-## 📝 Лицензия
-
-Этот проект создан для дипломной работы.
