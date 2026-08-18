@@ -1,0 +1,41 @@
+# Основные зависимости для работы приложения
+fastapi==0.110.1
+uvicorn[standard]==0.25.0
+python-dotenv==1.2.1
+python-multipart==0.0.21
+
+# PostgreSQL драйвер
+asyncpg>=0.30.0
+
+# Аутентификация и безопасность
+PyJWT==2.10.1
+bcrypt==4.1.3
+python-jose[cryptography]==3.5.0
+
+# Валидация данных
+pydantic==2.12.5
+email-validator==2.3.0
+
+# HTTP клиенты
+httpx==0.28.1
+requests==2.32.5
+
+# Web Push для уведомлений на устройство
+pywebpush>=1.14.0
+
+# PDF → изображение для чеков
+PyMuPDF>=1.24.0
+
+# OCR распознавание чеков
+easyocr>=1.7.0
+Pillow>=10.0.0
+
+# Локальный OCR (запасной вариант) — требуется установленный Tesseract
+pytesseract>=0.3.10
+
+# OpenAI API для ChatGPT
+openai>=1.0.0
+
+# Базовые зависимости FastAPI
+starlette==0.37.2
+anyio==4.12.0

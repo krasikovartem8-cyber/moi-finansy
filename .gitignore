@@ -1,0 +1,21 @@
+﻿# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.env
+backend/.env
+
+# Node/React
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+*.env
+
+# База данных
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/

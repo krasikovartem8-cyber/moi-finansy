@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 222 47% 3%;
+        --foreground: 210 40% 98%;
+        --card: 222 47% 6%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222 47% 4%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 239 84% 67%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 217 33% 17%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217 33% 17%;
+        --muted-foreground: 215 20% 65%;
+        --accent: 142 71% 45%;
+        --accent-foreground: 144 80% 10%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 217 33% 17%;
+        --input: 217 33% 17%;
+        --ring: 239 84% 67%;
+        --chart-1: 239 84% 67%;
+        --chart-2: 142 71% 45%;
+        --chart-3: 0 84% 60%;
+        --chart-4: 43 96% 56%;
+        --chart-5: 280 65% 60%;
+        --radius: 0.75rem;
+    }
+}
+
+* {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+}
+
+body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #030712;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    @apply font-bold tracking-tight;
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+::selection {
+    background: rgba(99, 102, 241, 0.3);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+}
+
+/* Логотип и бренд «Мои финансы» — подсветка, не скучно */
+.app-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.app-logo-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.app-logo-box span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+.app-logo-text {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 40%, #a5b4fc 70%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+}
+.app-logo-text-lg {
+    font-size: 1.25rem;
+}
+.app-logo-text-xl {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, #e0e7ff 50%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glass card effect */
+.glass-card {
+    @apply backdrop-blur-xl border border-white/10;
+    background: rgba(11, 15, 25, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* Primary gradient button */
+.btn-primary-gradient {
+    @apply text-white font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary-gradient:hover {
+    @apply opacity-90;
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.5);
+    transform: translateY(-1px);
+}
+
+/* Chart animations and transitions */
+.recharts-wrapper {
+    transition: all 0.3s ease;
+}
+
+.recharts-bar-rectangle,
+.recharts-pie-sector,
+.recharts-area-area {
+    transition: all 0.3s ease;
+}
+
+.recharts-bar-rectangle:hover,
+.recharts-pie-sector:hover {
+    opacity: 0.8;
+    filter: brightness(1.1);
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+.recharts-tooltip-wrapper {
+    transition: all 0.2s ease;
+}
+
+.recharts-active-dot {
+    transition: all 0.2s ease;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Smooth chart container transitions */
+.chart-container {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Презентабельные карточки графиков */
+.chart-card {
+    border-radius: 1rem;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+.chart-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Glow effect */
+.glow-primary {
+    box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.3);
+}
+
+.glow-accent {
+    box-shadow: 0 0 40px -10px rgba(34, 197, 94, 0.3);
+}
+
+/* Animated gradient background */
+.animated-gradient {
+    background: linear-gradient(-45deg, #030712, #0B0F19, #1a1a2e, #16213e);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.4); }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Stagger children animation */
+.stagger-children > * {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* Input focus styles */
+input:focus, textarea:focus, select:focus {
+    @apply outline-none ring-2 ring-primary/50 border-primary/50;
+}
+
+/* Chat bubble animation */
+@keyframes chatBubble {
+    0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-chat-bubble {
+    animation: chatBubble 0.3s ease-out forwards;
+}
+
+/* Typing dots animation */
+@keyframes typingDots {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+}
+
+.typing-dot {
+    animation: typingDots 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Robot wave (floating AI) */
+@keyframes robotWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  75% { transform: rotate(-20deg); }
+}
+.robot-wave {
+  animation: robotWave 1.2s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+/* Progress bar animation */
+@keyframes progressFill {
+    from { width: 0%; }
+}
+
+.animate-progress {
+    animation: progressFill 1s ease-out forwards;
+}
+
+/* Card hover effect */
+.card-hover {
+    @apply transition-all duration-300;
+}
+
+.card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.15);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Hide Emergent badge */
+#emergent-badge,
+a[href*="emergent"],
+a[href*="emergent.sh"],
+[data-emergent-badge],
+.emergent-badge {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
